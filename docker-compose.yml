@@ -1,0 +1,20 @@
+
+services:
+  backend:
+    build: ./backend
+    image: nxttrendz-backend
+    environment:
+      APP_ENV: development
+    volumes:
+      - db_data:/app/data
+
+  frontend:
+    build: ./frontend
+    image: nxttrendz-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
