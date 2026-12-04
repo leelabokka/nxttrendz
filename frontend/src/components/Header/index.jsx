@@ -6,12 +6,28 @@ import CartContext from '../../context/CartContext'
 import {apiFetch, clearTokens, getRefreshToken} from '../../api'
 
 import './index.css'
-import {useContext} from 'react'
+import {useContext, useEffect, useState} from 'react'
 
 const Header = () => {
   const navigate = useNavigate()
   const value = useContext(CartContext)
   const {cartList} = value
+  const [userType, setUserType] = useState('')
+
+  useEffect(() => {
+    const loadProfile = async () => {
+      try {
+        const response = await apiFetch('/api/users/profile/')
+        if (response.ok) {
+          const profile = await response.json()
+          setUserType(profile.user_type || '')
+        }
+      } catch {
+        setUserType('')
+      }
+    }
+    loadProfile()
+  }, [])
 
   const onClickLogout = async () => {
     // Step 1 — tell Django to end the session (it blacklists the refresh token)
@@ -79,6 +95,11 @@ const Header = () => {
               </Link>
             </li>
 
+            {userType === 'seller' && (
+              <li className="nav-menu-item">
+                <Link to="/seller/dashboard" className="nav-link">Seller Dashboard</Link>
+              </li>
+            )}
             <li className="nav-menu-item">
               <Link to="/cart" className="nav-link">
                 Cart
@@ -116,6 +137,11 @@ const Header = () => {
               />
             </Link>
           </li>
+          {userType === 'seller' && (
+            <li className="nav-menu-item-mobile">
+              <Link to="/seller/dashboard" className="nav-link">Dashboard</Link>
+            </li>
+          )}
           <li className="nav-menu-item-mobile">
             <Link to="/cart" className="nav-link">
               <img

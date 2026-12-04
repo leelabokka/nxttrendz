@@ -31,6 +31,7 @@ class MyProfileView(APIView):        # GET /users/me/
         return Response({
             "username":  request.user.username,
             "email":     request.user.email,
+            "user_type": request.user.user_type,
         })
 
 

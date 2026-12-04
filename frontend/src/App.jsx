@@ -9,6 +9,7 @@ import Cart from './components/Cart'
 import NotFound from './components/NotFound'
 import ProtectedRoute from './components/ProtectedRoute'
 import ProductItemDetails from './components/ProductItemDetails'
+import SellerDashboard from './components/SellerDashboard'
 
 import CartContext from './context/CartContext'
 
@@ -156,6 +157,14 @@ const App = () => {
             element={
               <ProtectedRoute>
                 <Cart />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/seller/dashboard"
+            element={
+              <ProtectedRoute>
+                <SellerDashboard />
               </ProtectedRoute>
             }
           />
